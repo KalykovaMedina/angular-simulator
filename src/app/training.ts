@@ -1,12 +1,12 @@
 function sum(a: number, b: number): number {
-  return a + b
+  return a + b;
 }
 
-type UploadStatus = "loading" | "success" | "error";
-let uploadStatus: UploadStatus
+type UploadStatus = 'loading' | 'success' | 'error';
+let uploadStatus: UploadStatus;
 
-type TextFormat = 'uppercase'| 'lowercase'| 'capitalize';
-let textFormat: TextFormat
+type TextFormat = 'uppercase' | 'lowercase' | 'capitalize';
+let textFormat: TextFormat;
 
 interface IUser {
   age: number;
@@ -20,7 +20,7 @@ interface IStydent extends IUser {
   group: string;
 }
 
-function formatText (text: string, formatType: TextFormat):string {
+function formatText(text: string, formatType: TextFormat): string {
   if (formatType === 'uppercase') {
     return text.toUpperCase();
   } else if (formatType === 'lowercase') {
@@ -30,12 +30,15 @@ function formatText (text: string, formatType: TextFormat):string {
   }
 }
 
-function removeChar (text: string, char: string): string {
-  return text.replaceAll(char, "");
+function removeChar(text: string, char: string): string {
+  return text.replaceAll(char, '');
 }
 
-let users:IUser[] = [{age: 27, name: 'Миша', surname: 'Мельников'}, {age: 19, name: 'Карина', surname: 'Ковалёва'}, {age: 17, name: "Саша", surname: "Разумовская"}]
+let users: IUser[] = [
+  { age: 27, name: 'Миша', surname: 'Мельников' },
+  { age: 19, name: 'Карина', surname: 'Ковалёва' },
+  { age: 17, name: 'Саша', surname: 'Разумовская' },
+];
 let adultUsers = users.filter((user) => {
- return user.age > 18 
-})
-
+  return user.age > 18;
+});
