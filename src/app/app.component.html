@@ -1,49 +1,146 @@
-<header class="header">
-  <div class="header__container">
-    <div class="header__brand">
-      <img src="/images/icon-logo.png" alt="Логотип компании Румтибет" class="header__logo" />
-      <h1 class="header__title">{{ companyName }}</h1>
-    </div>
-    <nav class="header__nav">
-      <a href="#home">Главная</a>
-      <a href="#">Про гида</a>
-      <a href="#">Программа тура</a>
-      <a href="#">Стоимость</a>
-      <a href="#">Блог</a>
-      <a href="#">Контакты</a>
-    </nav>
-    <button class="header__button">Консультация</button>
+@if (isLoading) {
+  <div class="loader">
+    <span>⟳</span>
   </div>
-</header>
-
-<section class="main-info">
-  <div class="banner">
-    <div class="banner__content">
-      <h2 class="banner__title">
-        Насладись прогулкой в горах<br />
-        с командой единомышленников
-      </h2>
-    </div>
-    <form class="banner__form">
-      <div class="banner__form-fields">
-        <div class="list-locations">
-          <select>
-            <option value="Локация для тура">Локация для тура</option>
-          </select>
-          <p class="field-labels">выберите из списка</p>
-        </div>
-        <div class="date-hike">
-          <input type="date" placeholder="Дата похода" />
-          <p class="field-labels">укажите дату</p>
-        </div>
-        <div class="participants">
-          <select>
-            <option>Участники</option>
-          </select>
-          <p class="field-labels">выберите из списка</p>
-        </div>
-        <button class="info-btn">Найти программу</button>
+} @else {
+  <header class="header">
+    <div class="header__container">
+      <div class="header__brand">
+        <img src="/images/icon-logo.png" alt="Логотип компании Румтибет" class="header__logo" />
+        <h1 class="header__title">{{ companyName }}</h1>
       </div>
-    </form>
-  </div>
-</section>
+      <nav class="header__nav">
+        <a href="#home">Главная</a>
+        <a href="#">Про гида</a>
+        <a href="#">Программа тура</a>
+        <a href="#">Стоимость</a>
+        <a href="#">Блог</a>
+        <a href="#">Контакты</a>
+      </nav>
+      <button class="header__button">Консультация</button>
+      <div class="header__actions">
+        <button class="header__toggle" (click)="toggleView()">
+          @if (showTimer) {
+            Показать счётчик
+          } @else {
+            Показать кликер
+          }
+        </button>
+        @if (showTimer) {
+          <div class="header__timer">
+            {{ currentDate | date: 'dd.MM.yyyy HH:mm:ss' }}
+          </div>
+        } @else {
+          <div class="header__counter">
+            <button (click)="increaseCount()">+</button>
+            <div class="header__counter-value">{{ clickCount }}</div>
+            <button (click)="decreaseCount()" [disabled]="clickCount === 0">-</button>
+          </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  <section class="main-info">
+    <div class="banner">
+      <div class="banner__content">
+        <h2 class="banner__title">
+          Насладись прогулкой в горах<br />
+          с командой единомышленников
+        </h2>
+      </div>
+      <form class="banner__form">
+        <div class="banner__form-fields">
+          <div class="list-locations">
+            <select [(ngModel)]="location" name="location">
+              <option value="">Локация для тура</option>
+              <option value="Алматы">Алматы</option>
+              <option value="Бурабай">Бурабай</option>
+              <option value="Алтай">Алтай</option>
+            </select>
+            <p class="field-labels">выберите из списка</p>
+          </div>
+          <div class="date-hike">
+            <input type="date" placeholder="Дата похода" [(ngModel)]="date" name="date" />
+            <p class="field-labels">укажите дату</p>
+          </div>
+          <div class="participants">
+            <select [(ngModel)]="participants" name="participants">
+              <option value="">Участники</option>
+              <option value="4">4 человека</option>
+              <option value="5">5 человек</option>
+              <option value="6">6 человек</option>
+            </select>
+            <p class="field-labels">выберите из списка</p>
+          </div>
+          <button class="info-btn" [disabled]="!location || !date || !participants">
+            Найти программу
+          </button>
+        </div>
+      </form>
+      <div class="banner__live">
+        <input type="text" [(ngModel)]="liveText" class="banner__live-input" />
+        <div class="banner__live-text">{{ liveText }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about__container">
+      <div class="about__images">
+        <img src="/images/about-mountain.jpg" alt="Гора" class="about__image-mountain" />
+        <div class="about__images-second">
+          <img src="/images/about-forest.jpg" alt="Домик и лес" class="about__image-forest" />
+          <img src="/images/play-icon.png" alt="Воспроизвести видео" class="about__play-icon" />
+        </div>
+      </div>
+      <div class="about__content">
+        <div class="about__heading">
+          <span class="about__subtitle">о нашем походе</span>
+          <h2 class="about__title">Исследуйте все горные массивы мира вместе с нами</h2>
+        </div>
+        <p class="about__description">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+          Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
+          поисками в классической латинской литературе.
+        </p>
+        <button class="about__button">Программа тура</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer">
+    <div class="offer__container">
+      <div class="offer__content">
+        <div class="offer__heading">
+          <span class="offer__subtitle">наше предложение</span>
+          <h2 class="offer__title">Лучшие программы для тебя</h2>
+        </div>
+        <p class="offer__description">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+        </p>
+        <div class="offer__advantages">
+          @for (service of services; track service.id) {
+            <div class="offer__advantage">
+              <img [src]="service.image" [alt]="'Иконка: ' + service.title" />
+              <div class="offer__advantage-content">
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <button class="offer__button">Стоимость программ</button>
+      </div>
+      <div class="offer__images">
+        <img src="/images/program-lake.jpg" alt="Горное озеро" />
+        <img src="/images/program-hiking.jpg" alt="Туристы в походе" />
+        <img src="/images/program-snowmobile.jpg" alt="Поездка на снегоходе" />
+        <img src="/images/program-valley.jpg" alt="Горная долина" />
+      </div>
+    </div>
+  </section>
+}
