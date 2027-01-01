@@ -105,7 +105,12 @@
           Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
           поисками в классической латинской литературе.
         </p>
-        <button class="about__button">Программа тура</button>
+        <button
+          class="about__button"
+          (click)="showMessage('Программа недоступна', messageType.Warn)"
+        >
+          Программа тура
+        </button>
       </div>
     </div>
   </section>
@@ -133,7 +138,12 @@
           }
         </div>
 
-        <button class="offer__button">Стоимость программ</button>
+        <button
+          class="offer__button"
+          (click)="showMessage('Стоимость отправлена на почту', messageType.Info)"
+        >
+          Стоимость программ
+        </button>
       </div>
       <div class="offer__images">
         <img src="/images/program-lake.jpg" alt="Горное озеро" />
@@ -144,3 +154,175 @@
     </div>
   </section>
 }
+<section class="destinations">
+  <div class="destinations__container">
+    <span class="destinations__subtitle">по версии отдыхающих</span>
+    <h2 class="destinations__title">Популярные направления</h2>
+    <div class="destinations__cards">
+      <div class="destinations__card">
+        <img src="/images/mountain-lake.jpg" alt="Горное озеро" />
+        <div class="destinations__rating">
+          <span>★</span>
+          <span>4.9</span>
+        </div>
+        <div class="destinations__card-info">
+          <div class="destinations__card-text">
+            <h3 class="destinations__card-title">Озеро возле гор</h3>
+            <span class="destinations__card-description">романтическое приключение</span>
+          </div>
+          <p class="destinations__card-price">480 $</p>
+        </div>
+      </div>
+      <div class="destinations__card">
+        <img src="/images/night-mountains.jpg" alt="Ночь в горах" />
+        <div class="destinations__rating">
+          <span>★</span>
+          <span>4.5</span>
+        </div>
+        <div class="destinations__card-info">
+          <div class="destinations__card-text">
+            <h3 class="destinations__card-title">Ночь в горах</h3>
+            <span class="destinations__card-description">романтическое приключение</span>
+          </div>
+          <p class="destinations__card-price">500 $</p>
+        </div>
+      </div>
+      <div class="destinations__card">
+        <img src="/images/mountain-stretching.jpg" alt="Горы" />
+        <div class="destinations__rating">
+          <span>★</span>
+          <span>5.0</span>
+        </div>
+        <div class="destinations__card-info">
+          <div class="destinations__card-text">
+            <h3 class="destinations__card-title">Растяжка в горах</h3>
+            <span class="destinations__card-description">для тех, кто заботится о себе</span>
+          </div>
+          <p class="destinations__card-price">230 $</p>
+        </div>
+      </div>
+    </div>
+    <button
+      class="destinations__button"
+      (click)="showMessage('Направления получены', messageType.Success)"
+    >
+      Рейтинг направлений
+    </button>
+  </div>
+</section>
+
+<section class="blog">
+  <div class="blog__container">
+    <span class="blog__subtitle">делимся впечатлениями</span>
+    <h2 class="blog__title">Блог о путешествиях</h2>
+    <div class="blog__cards">
+      <article class="blog__card">
+        <img src="/images/blog-italy.jpg" alt="Красивый город в Италии" />
+        <div class="blog__card-content">
+          <h3 class="blog__card-title">Красивая Италия, какая она в реальности?</h3>
+          <p class="blog__card-description">
+            Для современного мира базовый вектор развития предполагает независимые способы
+            реализации соответствующих условий активизации.
+          </p>
+          <div class="blog__card-footer">
+            <span class="blog__card-date">01/04/2023</span>
+            <a href="#">читать статью</a>
+          </div>
+        </div>
+      </article>
+      <article class="blog__card">
+        <img src="/images/blog-mountains.jpg" alt="Живописные горы и горный пейзаж" />
+        <div class="blog__card-content">
+          <h3 class="blog__card-title">Долой сомнения! Весь мир открыт для вас!</h3>
+          <p class="blog__card-description">
+            Для современного мира базовый вектор развития предполагает независимые способы
+            реализации соответствующих условий активизации ... независимые способы реализации
+            соответствующих...
+          </p>
+          <div class="blog__card-footer">
+            <span class="blog__card-date">01/04/2023</span>
+            <a href="#">читать статью</a>
+          </div>
+        </div>
+      </article>
+      <article class="blog__card">
+        <img src="/images/blog-travel.jpg" alt="Путешественники исследуют новые места" />
+        <div class="blog__card-content">
+          <h3 class="blog__card-title">Как подготовиться к путешествию в одиночку?</h3>
+          <p class="blog__card-description">
+            Для современного мира базовый вектор развития предполагает.
+          </p>
+          <div class="blog__card-footer">
+            <span class="blog__card-date">01/04/2023</span>
+            <a href="#">читать статью</a>
+          </div>
+        </div>
+      </article>
+      <article class="blog__card">
+        <img src="/images/blog-nature.jpg" alt="Красивая природа и зелёные пейзажи" />
+        <div class="blog__card-content">
+          <h3 class="blog__card-title">Индия ... летим?</h3>
+          <p class="blog__card-description">Для современного мира базовый.</p>
+          <div class="blog__card-footer">
+            <span class="blog__card-date">01/04/2023</span>
+            <a href="#">читать статью</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <button class="blog__button" (click)="showMessage('Материалы недоступны', messageType.Error)">
+      Другие материалы
+    </button>
+  </div>
+</section>
+<div class="toast-container">
+  <ng-template #toastTemplate let-message>
+    <div class="toast" [ngClass]="'toast-' + message.type">
+      <div class="toast__icon">
+        @switch (message.type) {
+          @case (messageType.Success) {
+            ✓
+          }
+          @case (messageType.Info) {
+            i
+          }
+          @case (messageType.Warn) {
+            !
+          }
+          @case (messageType.Error) {
+            ×
+          }
+        }
+      </div>
+
+      <div class="toast__content">
+        <h3 class="toast__title">
+          @switch (message.type) {
+            @case (messageType.Success) {
+              Success
+            }
+            @case (messageType.Info) {
+              Info
+            }
+            @case (messageType.Warn) {
+              Warn
+            }
+            @case (messageType.Error) {
+              Error
+            }
+          }
+        </h3>
+        <p class="toast__text">{{ message.text }}</p>
+      </div>
+
+      <button class="toast__close" (click)="closeMessage(message.id)">×</button>
+    </div>
+  </ng-template>
+  @for (message of messages; track message.id) {
+    <ng-container
+      [ngTemplateOutlet]="toastTemplate"
+      [ngTemplateOutletContext]="{ $implicit: message }"
+    >
+    </ng-container>
+  }
+</div>
