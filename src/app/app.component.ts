@@ -1,38 +1,45 @@
-import { Component, OnInit} from '@angular/core';
-import {DatePipe }  from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { DatePipe, NgTemplateOutlet, NgClass } from '@angular/common';
 import { Color } from '../enums/Color';
 import { Collection } from './collection';
 import { IService } from '../interfaces/IService';
 import { FormsModule } from '@angular/forms';
-import { from } from 'rxjs';
-
+import { MessageService } from './services/message.service';
+import { IMessage } from '../interfaces/Message.interfaces';
+import { MessageType } from '../enums/MessageType';
+import { LocalStorageService } from './services/local-storage.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  imports: [FormsModule , DatePipe], 
+  imports: [FormsModule, DatePipe, NgTemplateOutlet, NgClass],
   styleUrl: './app.component.scss',
 })
-export class AppComponent implements OnInit{
+export class AppComponent implements OnInit {
   public companyName: string = 'РУМТИБЕТ';
-    
+  public messageType = MessageType;
+  public messages: IMessage[] = [];
+  public closeMessage(id: number): void {
+    this.messageService.closeMessage(id);
+  }
+
   services: IService[] = [
     {
-      image: "/images/icon-guide.png",
+      image: '/images/icon-guide.png',
       id: 1,
       title: 'Опытный гид',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
     },
     {
-      image: "/images/icon-safety.png",
+      image: '/images/icon-safety.png',
       id: 2,
       title: 'Безопасный поход',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
     },
     {
-      image: "/images/icon-price.png",
+      image: '/images/icon-price.png',
       id: 3,
       title: 'Лояльные цены',
       description:
@@ -40,9 +47,9 @@ export class AppComponent implements OnInit{
     },
   ];
 
-  public location: string='';
-  public date: string='';
-  public participants: string ='';
+  public location: string = '';
+  public date: string = '';
+  public participants: string = '';
 
   public currentDate: Date = new Date();
   public clickCount: number = 0;
@@ -50,8 +57,11 @@ export class AppComponent implements OnInit{
   public liveText: string = '';
   public isLoading: boolean = true;
 
-
-  constructor() {
+  constructor(
+    private messageService: MessageService,
+    private localStorageService: LocalStorageService,
+  ) {
+    this.messages = this.messageService.getMessages();
     this.saveLastVisit();
     this.saveVisitCount();
     const numberCollection = new Collection<number>([1, 2, 3, 4, 5]);
@@ -60,33 +70,32 @@ export class AppComponent implements OnInit{
 
     const stringCollection = new Collection<string>(['1', '2', '3', '4', '5']);
   }
-  startTimer(): void{
-    setInterval(()=> {
+  startTimer(): void {
+    setInterval(() => {
       this.currentDate = new Date();
     }, 1000);
   }
 
-  ngOnInit(): void{
+  ngOnInit(): void {
     this.startTimer();
-    setTimeout(()=> {
-      this.isLoading = false
-    },2000)
-}
-
-toggleView(): void{
-  this.showTimer = !this.showTimer;
-}
-
-public increaseCount(): void {
-  this.clickCount++ 
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 2000);
   }
 
-public  decreaseCount(): void{
-    if(this.clickCount > 0){
-          this.clickCount --
+  toggleView(): void {
+    this.showTimer = !this.showTimer;
+  }
+
+  public increaseCount(): void {
+    this.clickCount++;
+  }
+
+  public decreaseCount(): void {
+    if (this.clickCount > 0) {
+      this.clickCount--;
     }
   }
-
 
   public isPrimaryColor(color: Color): boolean {
     return color === Color.Blue || color === Color.Green || color === Color.Red;
@@ -94,19 +103,21 @@ public  decreaseCount(): void{
 
   private saveLastVisit(): void {
     const currenDate = new Date();
-    localStorage.setItem('last-visit', currenDate.toISOString());
+    this.localStorageService.set('last-visit', currenDate.toISOString());
   }
 
   private saveVisitCount(): void {
-    const savedVisitCount = localStorage.getItem('visit-count');
+    const savedVisitCount = this.localStorageService.get<number>('visit-count');
     let count = 0;
-    if (savedVisitCount) {
-      count = Number(savedVisitCount) + 1;
+    if (savedVisitCount !== null) {
+      count = savedVisitCount + 1;
     } else {
       count++;
     }
-    localStorage.setItem('visit-count', String(count));
+    this.localStorageService.set('visit-count', count);
   }
 
-
+  public showMessage(text: string, type: MessageType): void {
+    this.messageService.addMessage(text, type);
+  }
 }
